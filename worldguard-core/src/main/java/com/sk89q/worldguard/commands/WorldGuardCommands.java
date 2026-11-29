@@ -92,7 +92,7 @@ public class WorldGuardCommands {
         // TODO: This is subject to a race condition, but at least other commands are not being processed concurrently
         List<Task<?>> tasks = WorldGuard.getInstance().getSupervisor().getTasks();
         if (!tasks.isEmpty()) {
-            throw new CommandException("대기 중인 작업이 있습니다. /월드가드 작업으로 먼저 확인하세요.");
+            throw new CommandException("대기 중인 작업이 있습니다. /월드가드 작업으로 먼저 확인하십시오.");
         }
         
         LoggerToChatHandler handler = null;
@@ -200,7 +200,7 @@ public class WorldGuardCommands {
 
         synchronized (this) {
             if (activeSampler != null) {
-                throw new CommandException("이미 CPU 측정 중입니다! /월드가드 측정중지로 취소하세요.");
+                throw new CommandException("이미 CPU 측정 중입니다! /월드가드 측정중지로 취소하십시오.");
             }
 
             SamplerBuilder builder = new SamplerBuilder();

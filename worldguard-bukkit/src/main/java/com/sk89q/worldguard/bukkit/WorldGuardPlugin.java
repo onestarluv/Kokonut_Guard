@@ -470,7 +470,7 @@ public class WorldGuardPlugin extends JavaPlugin {
         if (worldEdit instanceof WorldEditPlugin) {
             return (WorldEditPlugin) worldEdit;
         } else {
-            throw new CommandException("WorldEdit 감지 실패 (오류를 제보해 주세요).");
+            throw new CommandException("WorldEdit 감지 실패 (오류를 제보해 주십시오).");
         }
     }
 
@@ -515,7 +515,7 @@ public class WorldGuardPlugin extends JavaPlugin {
         } else if (sender instanceof BukkitCommandSender) {
             return Bukkit.getConsoleSender(); // TODO Fix
         } else {
-            throw new IllegalArgumentException("알 수 없는 실행자 종류입니다. 제보해 주세요");
+            throw new IllegalArgumentException("알 수 없는 실행자 종류입니다. 제보해 주십시오");
         }
     }
 

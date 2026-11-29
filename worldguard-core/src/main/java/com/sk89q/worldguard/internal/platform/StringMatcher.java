@@ -116,7 +116,7 @@ public interface StringMatcher {
         // as that may be the wrong player)
         if (players.hasNext()) {
             throw new CommandException("여러 플레이어가 검색되었습니다! " +
-                    "정확히 일치하는 이름을 찾으려면 @<이름>을 사용하세요.");
+                    "정확히 일치하는 이름을 찾으려면 @<이름>을 사용하십시오.");
         }
 
         return match;

@@ -214,7 +214,7 @@ class RegionCommandsBase {
             }
             throw new CommandException(
                     "영역 안에 서 있지 않습니다. " +
-                            "특정 영역을 선택하려면 이름을 지정하세요.");
+                            "특정 영역을 선택하려면 이름을 지정하십시오.");
         } else if (set.size() > 1) {
             boolean first = true;
             Set<ProtectedRegion> filteredRegions = set.getRegions().stream().filter(permissionPredicate).collect(Collectors.toSet());
@@ -243,7 +243,7 @@ class RegionCommandsBase {
                 builder.append(TextComponent.of(hiddenRegions + "개의 숨겨진 영역", TextColor.GRAY));
             }
             player.print(builder.build());
-            throw new CommandException("여러 영역에 걸쳐 서 있습니다. 하나를 선택하세요.");
+            throw new CommandException("여러 영역에 걸쳐 서 있습니다. 하나를 선택하십시오.");
         }
 
         return set.iterator().next();
@@ -265,8 +265,8 @@ class RegionCommandsBase {
             }
             return localSession.getRegionSelector(localSession.getSelectionWorld()).getRegion();
         } catch (IncompleteRegionException e) {
-            throw new CommandException("먼저 범위를 선택하세요. " +
-                    "WorldEdit으로 범위를 선택하세요! " +
+            throw new CommandException("먼저 범위를 선택하십시오. " +
+                    "WorldEdit으로 범위를 선택하십시오! " +
                     "(범위 선택 도움말: https://worldedit.enginehub.org/en/latest/usage/regions/selections/).");
         }
     }
@@ -280,7 +280,7 @@ class RegionCommandsBase {
      */
     protected static void checkRegionDoesNotExist(RegionManager manager, String id, boolean mayRedefine) throws CommandException {
         if (manager.hasRegion(id)) {
-            throw new CommandException("같은 이름의 영역이 있습니다. 다른 이름을 사용하세요." +
+            throw new CommandException("같은 이름의 영역이 있습니다. 다른 이름을 사용하십시오." +
                     (mayRedefine ? " 모양을 변경하려면 /영역 재설정 사용: " + id + "." : ""));
         }
     }
@@ -301,7 +301,7 @@ class RegionCommandsBase {
         RegionManager manager = WorldGuard.getInstance().getPlatform().getRegionContainer().get(world);
         if (manager == null) {
             throw new CommandException("이 월드의 영역 데이터를 불러오지 못했습니다. " +
-                    "관리자에게 로그에서 원인을 확인하도록 요청하세요.");
+                    "관리자에게 로그에서 원인을 확인하도록 요청하십시오.");
         }
         return manager;
     }
@@ -346,7 +346,7 @@ class RegionCommandsBase {
                     .map(regionManager -> "'" + regionManager.getName() + "'").collect(Collectors.toList()));
 
             sender.print(TextComponent.of("(경고: 다음 월드의 영역 자동 저장 실패: " + failingList + ". " +
-                    "변경 내용이 유실될 수 있습니다. 서버 로그를 확인하세요.)", TextColor.GOLD));
+                    "변경 내용이 유실될 수 있습니다. 서버 로그를 확인하십시오.)", TextColor.GOLD));
         }
     }
 

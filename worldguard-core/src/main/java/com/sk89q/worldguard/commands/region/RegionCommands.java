@@ -110,7 +110,7 @@ public final class RegionCommands extends RegionCommandsBase {
                     .append(TextComponent.of("[설명서]", TextColor.AQUA)
                             .clickEvent(ClickEvent.of(ClickEvent.Action.OPEN_URL,
                                     "https://worldguard.enginehub.org/en/latest/regions/flags/#overrides")))
-                    .append(TextComponent.of("를 확인하세요.")));
+                    .append(TextComponent.of("를 확인하십시오.")));
     private static TextComponent buildFlagWarning = TextComponent.empty()
             .append(TextComponent.of("경고:", TextColor.RED, Sets.newHashSet(TextDecoration.BOLD)))
             .append(ErrorFormat.wrap(" 보호를 위해 이 플래그를 설정할 필요는 없습니다."))
@@ -118,11 +118,11 @@ public final class RegionCommands extends RegionCommandsBase {
             .append(TextComponent.of("이 플래그는 기본 보호 판정을 완전히 덮어쓰며," +
                     " 멤버, 비멤버, 피스톤, 모래 물리 등 모든 블록 변경에 적용됩니다."))
             .append(TextComponent.newline())
-            .append(TextComponent.of("동작을 이해한 경우에만 설정하세요. 참고: ")
+            .append(TextComponent.of("동작을 이해한 경우에만 설정하십시오. 참고: ")
                     .append(TextComponent.of("[설명서]", TextColor.AQUA)
                             .clickEvent(ClickEvent.of(ClickEvent.Action.OPEN_URL,
                                     "https://worldguard.enginehub.org/en/latest/regions/flags/#protection-related")))
-                    .append(TextComponent.of("를 확인하세요.")));
+                    .append(TextComponent.of("를 확인하십시오.")));
 
     /**
      * Defines a new region.
@@ -218,7 +218,7 @@ public final class RegionCommands extends RegionCommandsBase {
         final String description = String.format("영역 '%s' 변경 중", region.getId());
         AsyncCommandBuilder.wrap(task, sender)
                 .registerWithSupervisor(worldGuard.getSupervisor(), description)
-                .sendMessageAfterDelay("(잠시 기다려 주세요... " + description + ")")
+                .sendMessageAfterDelay("(잠시 기다려 주십시오... " + description + ")")
                 .onSuccess((Component) null,
                         t -> {
                             sender.print(String.format("영역 '%s'의 범위를 변경했습니다.", region.getId()));
@@ -270,7 +270,7 @@ public final class RegionCommands extends RegionCommandsBase {
             if (maxRegionCount >= 0
                     && manager.getRegionCountOfPlayer(player) >= maxRegionCount) {
                 throw new CommandException(
-                        "영역 수가 너무 많습니다. 기존 영역을 먼저 삭제하세요.");
+                        "영역 수가 너무 많습니다. 기존 영역을 먼저 삭제하십시오.");
             }
         }
 
@@ -301,7 +301,7 @@ public final class RegionCommands extends RegionCommandsBase {
 
         if (wcfg.maxClaimVolume >= Integer.MAX_VALUE) {
             throw new CommandException("설정된 최대 영역 부피가 지원 범위를 초과했습니다. " +
-                    "허용되는 최댓값: " + Integer.MAX_VALUE + " 이하. 서버 관리자에게 문의하세요.");
+                    "허용되는 최댓값: " + Integer.MAX_VALUE + " 이하. 서버 관리자에게 문의하십시오.");
         }
 
         // Check claim volume
@@ -356,7 +356,7 @@ public final class RegionCommands extends RegionCommandsBase {
         if (args.argsLength() == 0) {
             LocalPlayer player = worldGuard.checkPlayer(sender);
             if (!player.getWorld().equals(world)) { // confusing to get current location regions in another world
-                throw new CommandException("영역 이름을 지정하세요."); // just don't allow that
+                throw new CommandException("영역 이름을 지정하십시오."); // just don't allow that
             }
             world = player.getWorld();
             existing = checkRegionStandingIn(manager, player, "/rg select -w \"" + world.getName() + "\" %id%", permissionModel::maySelect);
@@ -397,7 +397,7 @@ public final class RegionCommands extends RegionCommandsBase {
 
         if (args.argsLength() == 0) { // Get region from where the player is
             if (!(sender instanceof LocalPlayer)) {
-                throw new CommandException("/영역 정보 -w 월드이름 영역이름으로 영역을 지정하세요.");
+                throw new CommandException("/영역 정보 -w 월드이름 영역이름으로 영역을 지정하십시오.");
             }
 
             existing = checkRegionStandingIn(manager, (LocalPlayer) sender, true,
@@ -427,7 +427,7 @@ public final class RegionCommands extends RegionCommandsBase {
 
         AsyncCommandBuilder.wrap(printout, sender)
                 .registerWithSupervisor(WorldGuard.getInstance().getSupervisor(), "영역 정보 조회 중")
-                .sendMessageAfterDelay("(잠시 기다려 주세요... 영역 정보 조회 중...)")
+                .sendMessageAfterDelay("(잠시 기다려 주십시오... 영역 정보 조회 중...)")
                 .onSuccess((Component) null, component -> {
                     sender.print(component);
                     checkSpawnOverlap(sender, world, existing);
@@ -495,7 +495,7 @@ public final class RegionCommands extends RegionCommandsBase {
 
         AsyncCommandBuilder.wrap(task, sender)
                 .registerWithSupervisor(WorldGuard.getInstance().getSupervisor(), "영역 목록 조회 중")
-                .sendMessageAfterDelay("(잠시 기다려 주세요... 영역 목록 조회 중...)")
+                .sendMessageAfterDelay("(잠시 기다려 주십시오... 영역 목록 조회 중...)")
                 .onFailure("영역 목록을 조회하지 못했습니다", WorldGuard.getInstance().getExceptionConverter())
                 .buildAndExec(WorldGuard.getInstance().getExecutorService());
     }
@@ -668,7 +668,7 @@ public final class RegionCommands extends RegionCommandsBase {
 
         if (args.argsLength() == 0) { // Get region from where the player is
             if (!(sender instanceof LocalPlayer)) {
-                throw new CommandException("/영역 플래그목록 -w 월드이름 영역이름으로 영역을 지정하세요.");
+                throw new CommandException("/영역 플래그목록 -w 월드이름 영역이름으로 영역을 지정하십시오.");
             }
 
             region = checkRegionStandingIn(manager, (LocalPlayer) sender, true,
@@ -840,7 +840,7 @@ public final class RegionCommands extends RegionCommandsBase {
         final String description = String.format("영역 '%s' 삭제 중 (월드: '%s')", existing.getId(), world.getName());
         AsyncCommandBuilder.wrap(task, sender)
                 .registerWithSupervisor(WorldGuard.getInstance().getSupervisor(), description)
-                .sendMessageAfterDelay("잠시 기다려 주세요... 영역 삭제 중.")
+                .sendMessageAfterDelay("잠시 기다려 주십시오... 영역 삭제 중.")
                 .onSuccess((Component) null, removed -> sender.print(TextComponent.of(
                         "삭제 완료: " + removed.stream().map(ProtectedRegion::getId).collect(Collectors.joining(", ")) + ".",
                         TextColor.LIGHT_PURPLE)))
@@ -884,7 +884,7 @@ public final class RegionCommands extends RegionCommandsBase {
             final String description = String.format("'%s' 영역 데이터 불러오는 중.", world.getName());
             AsyncCommandBuilder.wrap(new RegionManagerLoader(manager), sender)
                     .registerWithSupervisor(worldGuard.getSupervisor(), description)
-                    .sendMessageAfterDelay("잠시 기다려 주세요... " + description)
+                    .sendMessageAfterDelay("잠시 기다려 주십시오... " + description)
                     .onSuccess(String.format("'%s' 영역 데이터를 불러왔습니다", world.getName()), null)
                     .onFailure(String.format("'%s' 영역 데이터를 불러오지 못했습니다", world.getName()), worldGuard.getExceptionConverter())
                     .buildAndExec(worldGuard.getExecutorService());
@@ -901,7 +901,7 @@ public final class RegionCommands extends RegionCommandsBase {
 
             AsyncCommandBuilder.wrap(new RegionManagerLoader(managers), sender)
                     .registerWithSupervisor(worldGuard.getSupervisor(), "모든 월드의 영역 불러오는 중")
-                    .sendMessageAfterDelay("(잠시 기다려 주세요... 모든 월드의 영역 데이터 불러오는 중...)")
+                    .sendMessageAfterDelay("(잠시 기다려 주십시오... 모든 월드의 영역 데이터 불러오는 중...)")
                     .onSuccess("모든 월드의 영역 데이터를 불러왔습니다.", null)
                     .onFailure("모든 월드의 영역을 불러오지 못했습니다", worldGuard.getExceptionConverter())
                     .buildAndExec(worldGuard.getExecutorService());
@@ -944,7 +944,7 @@ public final class RegionCommands extends RegionCommandsBase {
             final String description = String.format("'%s' 영역 데이터 저장 중.", world.getName());
             AsyncCommandBuilder.wrap(new RegionManagerSaver(manager), sender)
                     .registerWithSupervisor(worldGuard.getSupervisor(), description)
-                    .sendMessageAfterDelay("잠시 기다려 주세요... " + description)
+                    .sendMessageAfterDelay("잠시 기다려 주십시오... " + description)
                     .onSuccess(String.format("'%s' 영역 데이터 저장 중", world.getName()), null)
                     .onFailure(String.format("'%s' 영역 데이터를 저장하지 못했습니다", world.getName()), worldGuard.getExceptionConverter())
                     .buildAndExec(worldGuard.getExecutorService());
@@ -962,7 +962,7 @@ public final class RegionCommands extends RegionCommandsBase {
 
             AsyncCommandBuilder.wrap(new RegionManagerSaver(managers), sender)
                     .registerWithSupervisor(worldGuard.getSupervisor(), "모든 월드의 영역 저장 중")
-                    .sendMessageAfterDelay("(잠시 기다려 주세요... 모든 월드의 영역 데이터 저장 중...)")
+                    .sendMessageAfterDelay("(잠시 기다려 주십시오... 모든 월드의 영역 데이터 저장 중...)")
                     .onSuccess("모든 월드의 영역 데이터를 저장했습니다.", null)
                     .onFailure("모든 월드의 영역을 저장하지 못했습니다", worldGuard.getExceptionConverter())
                     .buildAndExec(worldGuard.getExecutorService());
@@ -1002,7 +1002,7 @@ public final class RegionCommands extends RegionCommandsBase {
 
         if (!args.hasFlag('y')) {
             throw new CommandException("이 명령어는 데이터에 큰 영향을 줄 수 있습니다.\n" +
-                    "데이터를 백업한 뒤 명령어 끝에 -y를 붙여 다시 실행하세요.");
+                    "데이터를 백업한 뒤 명령어 끝에 -y를 붙여 다시 실행하십시오.");
         }
 
         ConfigurationManager config = WorldGuard.getInstance().getPlatform().getGlobalStateManager();
@@ -1036,7 +1036,7 @@ public final class RegionCommands extends RegionCommandsBase {
             sender.print(
                     "데이터 이전을 완료했습니다! 대상 드라이버를 사용하도록 " +
                     "설정을 이미 변경했다면 새 데이터를 사용 중입니다. 그렇지 않다면 " +
-                    "새 드라이버를 사용하도록 설정하고 서버를 재시작하세요.");
+                    "새 드라이버를 사용하도록 설정하고 서버를 재시작하십시오.");
         } catch (MigrationException e) {
             log.log(Level.WARNING, "이전하지 못했습니다", e);
             throw new CommandException("이전 중 오류 발생: " + e.getMessage());
@@ -1111,7 +1111,7 @@ public final class RegionCommands extends RegionCommandsBase {
 
         if (!args.hasFlag('y')) {
             throw new CommandException("이 명령어는 데이터에 큰 영향을 줄 수 있습니다.\n" +
-                    "데이터를 백업한 뒤 명령어 끝에 -y를 붙여 다시 실행하세요.");
+                    "데이터를 백업한 뒤 명령어 끝에 -y를 붙여 다시 실행하십시오.");
         }
 
         World world = null;

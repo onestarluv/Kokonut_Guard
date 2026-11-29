@@ -566,7 +566,7 @@ public class RegionProtectionListener extends AbstractListener {
                     long now = System.currentTimeMillis();
                     Long lastTime = WGMetadata.getIfPresent(player, DISEMBARK_MESSAGE_KEY, Long.class);
                     if (lastTime == null || now - lastTime >= LAST_MESSAGE_DELAY) {
-                        player.sendMessage("" + ChatColor.GOLD + "여기에서 내리지 마세요!" + ChatColor.GRAY + " 다시 탈 수 없습니다.");
+                        player.sendMessage("" + ChatColor.GOLD + "여기에서 내리지 마십시오!" + ChatColor.GRAY + " 다시 탈 수 없습니다.");
                         WGMetadata.put(player, DISEMBARK_MESSAGE_KEY, now);
                     }
 

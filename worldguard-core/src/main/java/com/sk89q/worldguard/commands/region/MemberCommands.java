@@ -167,7 +167,7 @@ public class MemberCommands extends RegionCommandsBase {
             callable = region::getMembers;
         } else {
             if (args.argsLength() < 2) {
-                throw new CommandException("제거할 이름을 입력하거나 -a로 모두 제거하세요.");
+                throw new CommandException("제거할 이름을 입력하거나 -a로 모두 제거하십시오.");
             }
 
             // Resolve members asynchronously
@@ -181,7 +181,7 @@ public class MemberCommands extends RegionCommandsBase {
         final String description = String.format("영역 '%s'에서 멤버를 제거하는 중 (월드: '%s')", region.getId(), world.getName());
         AsyncCommandBuilder.wrap(callable, sender)
                 .registerWithSupervisor(worldGuard.getSupervisor(), description)
-                .sendMessageAfterDelay("(잠시 기다려 주세요... 플레이어 이름 조회 중...)")
+                .sendMessageAfterDelay("(잠시 기다려 주십시오... 플레이어 이름 조회 중...)")
                 .onSuccess(String.format("영역 '%s'에서 멤버를 제거했습니다.", region.getId()), region.getMembers()::removeAll)
                 .onFailure("멤버를 제거하지 못했습니다", worldGuard.getExceptionConverter())
                 .buildAndExec(worldGuard.getExecutorService());
@@ -210,7 +210,7 @@ public class MemberCommands extends RegionCommandsBase {
             callable = region::getOwners;
         } else {
             if (args.argsLength() < 2) {
-                throw new CommandException("제거할 이름을 입력하거나 -a로 모두 제거하세요.");
+                throw new CommandException("제거할 이름을 입력하거나 -a로 모두 제거하십시오.");
             }
 
             // Resolve owners asynchronously
@@ -224,7 +224,7 @@ public class MemberCommands extends RegionCommandsBase {
         final String description = String.format("영역 '%s'에서 소유자를 제거하는 중 (월드: '%s')", region.getId(), world.getName());
         AsyncCommandBuilder.wrap(callable, sender)
                 .registerWithSupervisor(worldGuard.getSupervisor(), description)
-                .sendMessageAfterDelay("(잠시 기다려 주세요... 플레이어 이름 조회 중...)")
+                .sendMessageAfterDelay("(잠시 기다려 주십시오... 플레이어 이름 조회 중...)")
                 .onSuccess(String.format("영역 '%s'에서 소유자를 제거했습니다.", region.getId()), region.getOwners()::removeAll)
                 .onFailure("소유자를 제거하지 못했습니다", worldGuard.getExceptionConverter())
                 .buildAndExec(worldGuard.getExecutorService());

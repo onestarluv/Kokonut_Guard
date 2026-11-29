@@ -203,7 +203,7 @@ class FlagHelperBox extends PaginationBox {
                 } else if (DANGER_ZONE.contains(flag) && !(ProtectedRegion.GLOBAL_REGION.equals(region.getId()) && flag == Flags.PASSTHROUGH)) {
                     hoverTexts.add(TextComponent.of("이 플래그는 예상하지 못한 영향을 줄 수 있습니다.", TextColor.RED)
                             .append(TextComponent.newline())
-                            .append(TextComponent.of("설명서를 확인한 뒤 필요한 경우 직접 설정하세요.")
+                            .append(TextComponent.of("설명서를 확인한 뒤 필요한 경우 직접 설정하십시오.")
                             .append(TextComponent.newline())
                             .append(TextComponent.of("(영역 보호를 위해 이 플래그를 설정할 필요는 없습니다!)"))));
                 } else {

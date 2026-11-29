@@ -209,8 +209,8 @@ public final class RegionSettingsGui implements Listener {
         } else {
             pending.put(player.getUniqueId(), new PendingInput(menu, flag, System.currentTimeMillis() + 120_000));
             player.closeInventory();
-            player.sendMessage("§e" + KoreanFlagNames.name(flag.getName()) + " 값을 채팅에 입력하세요. (2분 이내)");
-            player.sendMessage("§7취소하려면 '취소'를 입력하세요. 위치 값은 'here', 목록은 쉼표로 구분합니다.");
+            player.sendMessage("§e" + KoreanFlagNames.name(flag.getName()) + " 값을 채팅에 입력하십시오. (2분 이내)");
+            player.sendMessage("§7취소하려면 '취소'를 입력하십시오. 위치 값은 'here', 목록은 쉼표로 구분합니다.");
             return;
         }
         apply(player, menu, flag, value);

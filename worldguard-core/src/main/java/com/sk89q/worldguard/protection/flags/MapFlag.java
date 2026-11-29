@@ -83,7 +83,7 @@ public class MapFlag<K, V> extends Flag<Map<K, V>> {
             final char split = str.indexOf('=') == -1 ? ':' : '=';
             final String[] keyVal = str.split(String.valueOf(split));
             if (keyVal.length != 2) {
-                throw new InvalidFlagFormat("'키:값,키1=값1' 형식으로 입력하세요. ':' 또는 '='을 사용할 수 있습니다.");
+                throw new InvalidFlagFormat("'키:값,키1=값1' 형식으로 입력하십시오. ':' 또는 '='을 사용할 수 있습니다.");
             }
 
             final FlagContext key = context.copyWith(null, keyVal[0], null);

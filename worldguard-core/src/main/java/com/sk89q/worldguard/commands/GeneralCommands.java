@@ -66,7 +66,7 @@ public class GeneralCommands {
 
                 // Tell the user
                 if (player.equals(sender)) {
-                    player.print("무적 모드를 켰습니다! /무적해제로 해제하세요.");
+                    player.print("무적 모드를 켰습니다! /무적해제로 해제하십시오.");
 
                     // Keep track of this
                     included = true;

@@ -159,7 +159,7 @@ public class ClassSourceValidator {
             builder.append("** '").append(entry.getKey().getSimpleName()).append("' 출처: '").append(url).append("'\n");
         }
         builder.append("**\n");
-        builder.append("** 해당 플러그인 개발자에게 알려 주세요.\n");
+        builder.append("** 해당 플러그인 개발자에게 알려 주십시오.\n");
         builder.append(SEPARATOR_LINE).append("\n");
 
         plugin.getLogger().severe(builder.toString());

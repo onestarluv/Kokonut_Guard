@@ -143,7 +143,7 @@ public class SQLDriver implements RegionDriver {
             if (tablesExist && !isRecent) {
                 throw new StorageException(
                         "영역 SQL 자동 이전을 사용하기에는 테이블이 너무 오래되었습니다. " +
-                                "데이터베이스에서 제공된 region_manual_update_20110325.sql을 실행하세요. " +
+                                "데이터베이스에서 제공된 region_manual_update_20110325.sql을 실행하십시오. " +
                                 "with WorldGuard or can be found in http://github.com/sk89q/worldguard");
             }
 

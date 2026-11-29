@@ -97,7 +97,7 @@ public abstract class YamlConfigurationManager extends ConfigurationManager {
         if (!useSqlDatabase) {
             config.removeProperty("regions.sql");
         } else {
-            log.warning("영역 SQL 저장 기능은 향후 제거될 예정입니다. YAML 저장으로 이전하세요.");
+            log.warning("영역 SQL 저장 기능은 향후 제거될 예정입니다. YAML 저장으로 이전하십시오.");
             log.warning("For details, see https://worldguard.enginehub.org/en/latest/regions/storage/");
         }
 

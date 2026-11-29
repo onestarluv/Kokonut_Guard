@@ -64,7 +64,7 @@ public class TimestampFlag extends Flag<Instant> {
                     throw new InvalidFlagFormat("인식할 수 없는 입력입니다.");
                 }
             } catch (DateTimeParseException ignored) {
-                throw new InvalidFlagFormat("'now'(현재 시각) 또는 ISO 8601 형식으로 입력하세요.");
+                throw new InvalidFlagFormat("'now'(현재 시각) 또는 ISO 8601 형식으로 입력하십시오.");
             }
         }
     }

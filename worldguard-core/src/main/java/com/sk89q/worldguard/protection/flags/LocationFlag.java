@@ -86,7 +86,7 @@ public class LocationFlag extends Flag<Location> {
             }
             return loc;
         }
-        throw new InvalidFlagFormat("'here'(현재 위치) 또는 x,y,z를 입력하세요.");
+        throw new InvalidFlagFormat("'here'(현재 위치) 또는 x,y,z를 입력하십시오.");
     }
 
     @Override

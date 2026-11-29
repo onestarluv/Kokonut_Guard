@@ -68,7 +68,7 @@ public class WorldGuardExceptionConverter extends ExceptionConverterHelper {
 
     @ExceptionMatch
     public void convert(RejectedExecutionException e) throws CommandException {
-        throw newCommandException("대기 중인 작업이 너무 많습니다. /월드가드 작업으로 작업 목록을 확인하세요.", e);
+        throw newCommandException("대기 중인 작업이 너무 많습니다. /월드가드 작업으로 작업 목록을 확인하십시오.", e);
     }
 
     @ExceptionMatch

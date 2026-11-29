@@ -81,7 +81,7 @@ public class BukkitDebugHandler implements DebugHandler {
             }
 
             target.sendMessage(
-                    ChatColor.RED + "(바로 뒤에 나타나는 메시지는 무시해 주세요.)");
+                    ChatColor.RED + "(바로 뒤에 나타나는 메시지는 무시해 주십시오.)");
         }
 
         Bukkit.getPluginManager().callEvent(event);
@@ -124,7 +124,7 @@ public class BukkitDebugHandler implements DebugHandler {
                 return (Player) sender;
             } else {
                 throw new CommandException(
-                        "게임 밖에서 실행할 경우 -t로 시험 대상 플레이어를 지정하세요.");
+                        "게임 밖에서 실행할 경우 -t로 시험 대상 플레이어를 지정하십시오.");
             }
         }
     }
