@@ -247,6 +247,9 @@ public final class Flags {
     /** Egoverse: region name shown by Kokonut_HUD's location banner when a player enters the region. */
     public static final StringFlag KOKONUT_HUD = register(new StringFlag("kokonut-hud"));
 
+    /** Egoverse: keeps decorations in place, see DecorProtectionListener in worldguard-bukkit. */
+    public static final BooleanFlag KOKONUT_DECOR_PROTECT = register(new BooleanFlag("kokonut-decor-protect"));
+
     private Flags() {
     }
 

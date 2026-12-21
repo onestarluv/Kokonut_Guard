@@ -117,6 +117,7 @@ final class KoreanFlagNames {
                 greeting-title=입장 타이틀
                 farewell-title=퇴장 타이틀
                 kokonut-hud=HUD 지역 이름
+                kokonut-decor-protect=장식 보호
                 notify-enter=입장 알림
                 notify-leave=퇴장 알림
                 game-mode=게임 모드
