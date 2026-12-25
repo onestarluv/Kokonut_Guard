@@ -73,6 +73,7 @@ public final class VillageRegions implements Listener {
     /** Villages whose lookup failed and is waiting to be retried. */
     private final Set<Long> retrying = new HashSet<>();
     private boolean loadFailureLogged;
+    private boolean loaded, reloading;
 
     private VillageRegions(WorldGuardPlugin plugin, VillageService villages) {
         this.plugin = plugin;
@@ -99,22 +100,44 @@ public final class VillageRegions implements Listener {
 
     /** Until this succeeds no village is protected, so it is retried instead of treated as "no villages". */
     private void loadAll() {
+        if (reloading) {
+            return; // Already waiting to be retried.
+        }
         villages.territories(all -> {
-            all.forEach(this::apply);
-            plugin.getLogger().info("Kokonut-Core 마을 영토 " + all.size() + "곳을 영역으로 불러왔습니다.");
+            Set<Long> gone = new HashSet<>(known.keySet());
+            for (VillageTerritory territory : all) {
+                gone.remove(territory.villageId());
+                apply(territory);
+            }
+            gone.forEach(this::forget);
+            if (!loaded) {
+                loaded = true;
+                plugin.getLogger().info("Kokonut-Core 마을 영토 " + all.size() + "곳을 영역으로 불러왔습니다.");
+            }
         }, () -> {
-            if (!loadFailureLogged) {
+            if (reloading) {
+                return;
+            }
+            if (!loaded && !loadFailureLogged) {
                 loadFailureLogged = true;
                 plugin.getLogger().severe("Kokonut-Core 마을 영토를 불러오지 못했습니다. 불러올 때까지 마을 보호가 적용되지 않으며, "
                         + (RETRY_TICKS / 20) + "초마다 다시 시도합니다.");
             }
-            retryLater(this::loadAll);
+            reloading = true;
+            retryLater(() -> {
+                reloading = false;
+                loadAll();
+            });
         });
     }
 
     @EventHandler
     public void onVillageChange(VillageChangeEvent event) {
-        refresh(event.villageId());
+        if (event.villageId() == VillageChangeEvent.ALL) {
+            loadAll(); // Changes may have been missed, disbanded villages included.
+        } else {
+            refresh(event.villageId());
+        }
     }
 
     private void refresh(long id) {
@@ -124,10 +147,7 @@ public final class VillageRegions implements Listener {
                 apply(territory.get());
             } else {
                 // Only a completed lookup that found no village gets here.
-                VillageTerritory old = known.remove(id);
-                if (old != null && !old.chunks().isEmpty()) {
-                    remove(old.chunks().getFirst().world(), id);
-                }
+                forget(id);
             }
         }, () -> {
             // Keep the current region: an unanswered lookup says nothing about the village.
@@ -137,6 +157,13 @@ public final class VillageRegions implements Listener {
             }
             retryLater(() -> refresh(id));
         });
+    }
+
+    private void forget(long id) {
+        VillageTerritory old = known.remove(id);
+        if (old != null && !old.chunks().isEmpty()) {
+            remove(old.chunks().getFirst().world(), id);
+        }
     }
 
     private void retryLater(Runnable task) {
