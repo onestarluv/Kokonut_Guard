@@ -25,6 +25,7 @@ import com.sk89q.worldedit.world.weather.WeatherType;
 import com.sk89q.worldedit.world.weather.WeatherTypes;
 import com.sk89q.worldguard.LocalPlayer;
 import com.sk89q.worldguard.WorldGuard;
+import com.sk89q.worldguard.bukkit.kokonut.CoreWarning;
 import com.sk89q.worldguard.bukkit.util.PaperInterop;
 import com.sk89q.worldguard.util.MessagingUtil;
 import io.papermc.lib.PaperLib;
@@ -213,6 +214,20 @@ public class BukkitPlayer extends com.sk89q.worldedit.bukkit.BukkitPlayer implem
         if (!silenced) {
             super.printRaw(msg);
         }
+    }
+
+    @Override
+    public void printWarning(String message) {
+        if (silenced) return;
+        if (Bukkit.getPluginManager().isPluginEnabled("Kokonut-Core")) {
+            try {
+                CoreWarning.send(getPlayer(), message);
+                return;
+            } catch (LinkageError olderCore) {
+                // Core without MessageUtil.sendWarning
+            }
+        }
+        printRaw(message);
     }
 
     @Override

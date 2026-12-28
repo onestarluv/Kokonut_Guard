@@ -209,6 +209,16 @@ public interface LocalPlayer extends Player, RegionAssociable {
     void sendTitle(String title, String subtitle);
 
     /**
+     * Egoverse: tells the player that something is refused or dangerous. Kokonut_HUD shows it above the hotbar;
+     * without it, it is a chat message.
+     *
+     * @param message the message, may have colour codes
+     */
+    default void printWarning(String message) {
+        printRaw(message);
+    }
+
+    /**
      * Clears fall distance.
      */
     void resetFallDistance();

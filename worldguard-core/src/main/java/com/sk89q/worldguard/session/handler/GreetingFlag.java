@@ -22,6 +22,7 @@ package com.sk89q.worldguard.session.handler;
 import com.google.common.collect.Sets;
 import com.sk89q.worldedit.util.Location;
 import com.sk89q.worldguard.LocalPlayer;
+import com.sk89q.worldguard.commands.CommandUtils;
 import com.sk89q.worldguard.protection.ApplicableRegionSet;
 import com.sk89q.worldguard.protection.flags.Flag;
 import com.sk89q.worldguard.protection.flags.Flags;
@@ -47,6 +48,7 @@ public class GreetingFlag extends Handler {
 
     private Set<String> lastMessageStack = Collections.emptySet();
     private Set<String> lastTitleStack = Collections.emptySet();
+    private Set<String> lastWarningStack = Collections.emptySet();
 
     public GreetingFlag(Session session) {
         super(session);
@@ -61,6 +63,8 @@ public class GreetingFlag extends Handler {
                                    Set<ProtectedRegion> entered, Set<ProtectedRegion> exited, MoveType moveType) {
         lastMessageStack = sendAndCollect(player, toSet, Flags.GREET_MESSAGE, lastMessageStack, MessagingUtil::sendStringToChat);
         lastTitleStack = sendAndCollect(player, toSet, Flags.GREET_TITLE, lastTitleStack, MessagingUtil::sendStringToTitle);
+        lastWarningStack = sendAndCollect(player, toSet, Flags.KOKONUT_WARNING, lastWarningStack,
+                (target, message) -> target.printWarning(CommandUtils.replaceColorMacros(message)));
         return true;
     }
 

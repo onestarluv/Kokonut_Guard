@@ -60,7 +60,7 @@ public class ExitFlag extends FlagValueChangeHandler<State> {
         long now = System.currentTimeMillis();
 
         if ((now - lastMessage) > MESSAGE_THRESHOLD && storedMessage != null && !storedMessage.isEmpty()) {
-            player.printRaw(CommandUtils.replaceColorMacros(storedMessage));
+            player.printWarning(CommandUtils.replaceColorMacros(storedMessage));
             lastMessage = now;
         }
     }

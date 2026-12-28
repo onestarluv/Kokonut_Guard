@@ -379,7 +379,7 @@ public class WorldGuardPlayerListener extends AbstractListener {
                     }
                     if (cancel) {
                         if (message != null && !message.isEmpty()) {
-                            player.sendMessage(message);
+                            localPlayer.printWarning(message);
                         }
                         event.setCancelled(true);
                         return;
@@ -398,7 +398,7 @@ public class WorldGuardPlayerListener extends AbstractListener {
                     }
                     if (cancel) {
                         if (message != null && !message.isEmpty()) {
-                            player.sendMessage(message);
+                            localPlayer.printWarning(message);
                         }
                         event.setCancelled(true);
                         return;

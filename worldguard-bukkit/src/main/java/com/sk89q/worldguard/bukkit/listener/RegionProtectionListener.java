@@ -125,7 +125,7 @@ public class RegionProtectionListener extends AbstractListener {
         if (message == null || message.isEmpty()) return;
         message = WorldGuard.getInstance().getPlatform().getMatcher().replaceMacros(localPlayer, message);
         message = CommandUtils.replaceColorMacros(message);
-        localPlayer.printRaw(message.replace("%what%", what));
+        localPlayer.printWarning(message.replace("%what%", what));
     }
 
     /**

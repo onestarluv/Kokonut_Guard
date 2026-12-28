@@ -66,9 +66,13 @@ GUI는 영역 수정 권한을 확인하고, 실제 변경은 기존 플래그 �
 | 플래그 | GUI 이름 | 값 | 기능 |
 | --- | --- | --- | --- |
 | `kokonut-hud` | HUD 지역 이름 | 문자열 | Kokonut_HUD가 영역 진입 배너에 영역 ID 대신 이 이름을 표시합니다. `none`·`숨김`이면 배너를 띄우지 않습니다. |
+| `kokonut-warning` | 입장 경고 | 문자열 | 영역에 들어서면 본인에게만 핫바 위에 붉은 경고로 표시합니다. 위험한 곳에 씁니다. `\n`으로 줄을 나누며 둘째 줄부터 붉은 글씨입니다. |
 | `kokonut-decor-protect` | 장식 보호 | 켜기/끄기 | 흘림잎 기울기, 받침 제거, 물, 폭발 등으로 장식이 망가지지 않게 합니다. 아래 "장식 보호" 참고. |
 
-예: `/영역 플래그 market kokonut-hud 코코넛 항구 시장`.
+예: `/영역 플래그 market kokonut-hud 코코넛 항구 시장`, `/영역 플래그 cave kokonut-warning 위험한 지역에 들어왔습니다.`
+
+행동·입장·퇴장 거부 메시지(`deny-message`, `entry-deny-message`, `exit-deny-message`)도 채팅이 아니라 같은 경고로 표시합니다.
+앞의 "안내:"와 색 코드는 뺍니다. Core가 없거나 `MessageUtil.sendWarning`이 없는 옛 버전이면 예전처럼 채팅으로 보냅니다.
 
 ### 장식 보호 (`kokonut-decor-protect`)
 

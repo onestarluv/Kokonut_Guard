@@ -57,7 +57,7 @@ public class EntryFlag extends Handler {
             long now = System.currentTimeMillis();
 
             if ((now - lastMessage) > MESSAGE_THRESHOLD && message != null && !message.isEmpty()) {
-                player.printRaw(CommandUtils.replaceColorMacros(message));
+                player.printWarning(CommandUtils.replaceColorMacros(message));
                 lastMessage = now;
             }
 
