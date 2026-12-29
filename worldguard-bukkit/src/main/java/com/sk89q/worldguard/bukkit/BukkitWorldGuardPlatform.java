@@ -259,8 +259,8 @@ public class BukkitWorldGuardPlatform implements WorldGuardPlatform {
             services.add(BukkitPlayerService.getInstance());
         }
         services.add(HttpRepositoryService.forMinecraft());
-        return new CacheForwardingService(new CombinedProfileService(services),
-                profileCache);
+        return new com.sk89q.worldguard.bukkit.kokonut.NicknameProfileService(
+                new CacheForwardingService(new CombinedProfileService(services), profileCache));
     }
 
     @Nullable

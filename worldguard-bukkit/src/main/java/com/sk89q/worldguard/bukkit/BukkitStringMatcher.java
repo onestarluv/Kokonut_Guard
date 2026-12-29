@@ -103,6 +103,15 @@ public class BukkitStringMatcher implements StringMatcher {
         throw new CommandException("해당 이름과 정확히 일치하는 월드가 없습니다.");
     }
 
+    /** 에고버스: 소문자 별명(캐시, 블로킹 없음). 없으면 계정명. */
+    private static String nickname(LocalPlayer player) {
+        try {
+            return kr.gomsv.kokonutCore.api.util.ServerNicknameUtil.displayName(player.getUniqueId(), player.getName()).toLowerCase();
+        } catch (LinkageError noCore) {
+            return player.getName().toLowerCase();
+        }
+    }
+
     @Override
     public List<LocalPlayer> matchPlayerNames(String filter) {
         List<LocalPlayer> wgPlayers = Bukkit.getServer().getOnlinePlayers().stream().map(player -> WorldGuardPlugin.inst().wrapPlayer(player)).collect(Collectors.toList());
@@ -114,7 +123,7 @@ public class BukkitStringMatcher implements StringMatcher {
             filter = filter.substring(1);
 
             for (LocalPlayer player : wgPlayers) {
-                if (player.getName().equalsIgnoreCase(filter)) {
+                if (player.getName().equalsIgnoreCase(filter) || nickname(player).equals(filter)) {
                     List<LocalPlayer> list = new ArrayList<>();
                     list.add(player);
                     return list;
@@ -129,7 +138,7 @@ public class BukkitStringMatcher implements StringMatcher {
             List<LocalPlayer> list = new ArrayList<>();
 
             for (LocalPlayer player : wgPlayers) {
-                if (player.getName().toLowerCase().contains(filter)) {
+                if (player.getName().toLowerCase().contains(filter) || nickname(player).contains(filter)) {
                     list.add(player);
                 }
             }
@@ -141,7 +150,7 @@ public class BukkitStringMatcher implements StringMatcher {
             List<LocalPlayer> list = new ArrayList<>();
 
             for (LocalPlayer player : wgPlayers) {
-                if (player.getName().toLowerCase().startsWith(filter)) {
+                if (player.getName().toLowerCase().startsWith(filter) || nickname(player).startsWith(filter)) {
                     list.add(player);
                 }
             }
