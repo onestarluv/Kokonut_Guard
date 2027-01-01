@@ -38,6 +38,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.world.WorldLoadEvent;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -49,8 +50,10 @@ import java.util.logging.Level;
 
 /**
  * 에고버스: keeps one {@link ProtectedChunkRegion} per Kokonut-Core village ({@code village-<id>}) in the world that
- * holds its territory. Owners = the 마을장, members = every villager. Flags: {@code kokonut-hud} = village
- * name, {@code build} = deny for non-members (only villagers build).
+ * holds its territory. Owners = the 마을장, members = every villager and, until their time
+ * runs out, every 알바. Flags: {@code kokonut-hud} = village
+ * name, {@code build} = deny for non-members (only villagers and 알바 build; Kokonut-Core keeps 알바
+ * off the village's equipment).
  * <p>
  * The regions are transient (never saved): Kokonut-Core's database is the source, loaded at start and on every
  * {@link VillageChangeEvent}. Flags set on a village region live until the next restart; flags meant for every village
@@ -66,6 +69,7 @@ public final class VillageRegions implements Listener {
     public static final String PREFIX = "village-";
     public static final String DEFAULT_PARENT = "village-default";
     private static final long RETRY_TICKS = 20 * 5;
+    private static final long HELPER_TICKS = 20;
 
     private final WorldGuardPlugin plugin;
     private final VillageService villages;
@@ -74,6 +78,7 @@ public final class VillageRegions implements Listener {
     private final Set<Long> retrying = new HashSet<>();
     private boolean loadFailureLogged;
     private boolean loaded, reloading;
+    private Instant nextHelperEnd = Instant.MAX;
 
     private VillageRegions(WorldGuardPlugin plugin, VillageService villages) {
         this.plugin = plugin;
@@ -96,6 +101,7 @@ public final class VillageRegions implements Listener {
         sync.loadAll();
         // "/영역 불러오기" replaces the loaded regions with the saved ones, which never include these.
         plugin.getServer().getScheduler().runTaskTimer(plugin, sync::restoreMissing, 20 * 60, 20 * 60);
+        plugin.getServer().getScheduler().runTaskTimer(plugin, sync::endHelpers, HELPER_TICKS, HELPER_TICKS);
     }
 
     /** Until this succeeds no village is protected, so it is retried instead of treated as "no villages". */
@@ -194,6 +200,15 @@ public final class VillageRegions implements Listener {
         }
     }
 
+    /** Nobody tells us when a 알바's time runs out; no lookup either, so it also ends while the database is down. */
+    private void endHelpers() {
+        Instant now = Instant.now();
+        if (!now.isBefore(nextHelperEnd)) {
+            nextHelperEnd = Instant.MAX;
+            List.copyOf(known.values()).stream().filter(territory -> !territory.helpers().isEmpty()).forEach(this::apply);
+        }
+    }
+
     private void apply(VillageTerritory territory) {
         long id = territory.villageId();
         VillageTerritory old = known.put(id, territory);
@@ -231,6 +246,15 @@ public final class VillageRegions implements Listener {
         for (UUID member : territory.members()) {
             members.addPlayer(member);
         }
+        Instant now = Instant.now();
+        territory.helpers().forEach((helper, until) -> {
+            if (until.isAfter(now)) {
+                members.addPlayer(helper);
+                if (until.isBefore(nextHelperEnd)) {
+                    nextHelperEnd = until;
+                }
+            }
+        });
         region.setOwners(owners);
         region.setMembers(members);
         ProtectedRegion parent = manager.getRegion(DEFAULT_PARENT);
